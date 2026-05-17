@@ -60,12 +60,12 @@ DECLARE
     v_completed_count INT;
 BEGIN
     SELECT is_recurring INTO v_is_recurring
-    FROM Maintenance_Plans WHERE id = NEW.plan_id
+    FROM Maintenance_Plans WHERE id = NEW.plan_id;
 
     IF NOT v_is_recurring THEN
         SELECT COUNT(*) INTO v_completed_count
         FROM Maintenance_Tasks
-        WHERE plan_id = NEW.plan_id AND status = 'COMPLETED'
+        WHERE plan_id = NEW.plan_id AND status = 'COMPLETED';
 
         IF v_completed_count > 0 THEN
             RAISE EXCEPTION 'Для разового регламента уже проведено ТО';
@@ -75,3 +75,42 @@ BEGIN
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
+
+
+
+-- Триггер аудита
+CREATE TRIGGER trg_audit_task_changes
+AFTER INSERT OR UPDATE ON Maintenance_Tasks
+FOR EACH ROW EXECUTE FUNCTION audit_task_changes_func();
+
+
+-- Триггер проверки корректности приоритета
+CREATE TRIGGER trg_fix_plan_priority
+BEFORE INSERT OR UPDATE ON Maintenance_Plans
+FOR EACH ROW EXECUTE FUNCTION fix_plan_priority_func();
+
+
+-- Триггер предотвращения удаления незавершенных ТО
+CREATE TRIGGER trg_prevent_open_task_deletion
+BEFORE DELETE ON Maintenance_Tasks
+FOR EACH ROW EXECUTE FUNCTION prevent_open_task_deletion_func();
+
+
+-- Триггеры автоматического обновления last_modified
+CREATE TRIGGER trg_auto_update_last_modified
+BEFORE UPDATE ON Users
+FOR EACH ROW EXECUTE FUNCTION auto_update_last_modified_func();
+
+CREATE TRIGGER trg_auto_update_last_modified
+BEFORE UPDATE ON Vehicles
+FOR EACH ROW EXECUTE FUNCTION auto_update_last_modified_func();
+
+CREATE TRIGGER trg_auto_update_last_modified
+BEFORE UPDATE ON Maintenance_Tasks
+FOR EACH ROW EXECUTE FUNCTION auto_update_last_modified_func();
+
+
+-- Триггер контроля связи с регламентами
+CREATE TRIGGER trg_control_recurring_plan
+BEFORE INSERT ON Maintenance_Tasks
+FOR EACH ROW EXECUTE FUNCTION control_recurring_plan_func();

@@ -1,0 +1,31 @@
+id,vehicle_id,name,description,interval_type,interval_value,priority,estimated_cost,is_recurring,created_at
+de8ed74e-5272-40b6-80fd-92a4eebf583b,efa1eeed-a6b4-4ce1-9b0c-ace337552433,Замена масла,Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Mauris viverra diam vitae quam.,MILEAGE,5165,HIGH,24974.26,false,2026-02-13 03:53:56
+3ccae902-109a-4bc5-88b1-aa573468cd3f,a33c9685-977a-4648-8949-96be82d7cd31,Замена ГРМ,"Quisque porta volutpat erat. Quisque erat eros, viverra eget, congue eget, semper rutrum, nulla.",TIME,7889,HIGH,47630.73,true,2025-11-03 14:32:48
+d0a2b044-d597-4fdb-9952-adb0aacf6a83,b91f880a-3e1e-4b3f-b939-a16592a85b0d,Замена масла,"Lorem ipsum dolor sit amet, consectetuer adipiscing elit.",TIME,2344,HIGH,47253.33,false,2025-11-25 11:33:23
+9836f918-a635-4a79-8832-7b73ed49b85b,742f8929-7a03-4db2-9aa7-09ee2186f3a5,ТО-2,Praesent blandit lacinia erat. Vestibulum sed magna at nunc commodo placerat.,MILEAGE,213,HIGH,1115.07,false,2025-07-02 05:17:28
+fa1124f2-6bb6-4b2f-8d83-dcadfed103cf,62013f10-a9d6-4bcf-912c-9ea27ad3731b,ТО-2,Nulla ac enim.,MILEAGE,5605,HIGH,38626.54,true,2026-01-20 20:17:51
+11a0e810-caf4-4665-baf5-a607e1e2c57e,a33c9685-977a-4648-8949-96be82d7cd31,ТО-1,Fusce consequat.,TIME,11419,MEDIUM,5971.71,true,2025-10-17 11:14:17
+3d4b129e-2663-4da3-b1aa-5f5b791b411a,12361f5f-a5a6-4914-a738-4b4fd51d8ff7,ТО-1,"Vestibulum quam sapien, varius ut, blandit non, interdum in, ante. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Duis faucibus accumsan odio.",MILEAGE,6391,MEDIUM,17152.63,true,2026-01-01 19:08:40
+5e44c02b-cf11-4677-99f4-8ff5141fd9d6,f97de0ae-875e-4030-ad09-949c2e5ba3bb,Замена колодок,"Quisque erat eros, viverra eget, congue eget, semper rutrum, nulla.",MILEAGE,4486,HIGH,13958.35,false,2026-02-09 21:13:05
+e974810d-3436-42c2-ac82-119affab43ef,26a2dcdd-96ac-4113-b566-ec887428977f,ТО-2,Aliquam erat volutpat.,TIME,12023,LOW,38844.35,false,2026-01-28 10:52:34
+87476b21-69b9-47af-96a1-bd2f3b32133c,a33c9685-977a-4648-8949-96be82d7cd31,Замена колодок,Praesent blandit lacinia erat.,TIME,13827,MEDIUM,29768.87,false,2026-01-07 05:19:39
+9714f72a-2dad-48b3-8e0d-798ef434c619,47915aae-9a8f-461a-bbaf-3ed324bf9c81,Диагностика ходовой,"Cras pellentesque volutpat dui. Maecenas tristique, est et tempus semper, est quam pharetra magna, ac consequat metus sapien ut nunc.",MILEAGE,6567,MEDIUM,31796.74,false,2026-04-01 12:16:20
+99936127-4f1a-4bac-b28e-e0624dfd6982,efa1eeed-a6b4-4ce1-9b0c-ace337552433,Замена колодок,Maecenas ut massa quis augue luctus tincidunt.,TIME,5331,MEDIUM,34603.07,true,2026-02-05 07:59:29
+9fa983c9-4aff-40d1-b72f-84212d16d44e,783459d1-2ff0-4ed2-94e0-dd7caf628c35,Диагностика ходовой,Phasellus sit amet erat. Nulla tempus.,MILEAGE,11411,CRITICAL,26467.68,false,2026-02-14 13:55:37
+d33fe181-be1b-4367-bd06-91e86acec349,88dad01b-1626-4e5a-94a0-5b980b883612,ТО-2,Pellentesque at nulla. Suspendisse potenti.,MILEAGE,4307,MEDIUM,27330.84,false,2026-03-07 03:11:07
+47672774-81c1-4264-bff0-d8fe336f8df0,0093ea63-25dc-40ef-99ae-ebd49947f688,ТО-2,Duis consequat dui nec nisi volutpat eleifend.,TIME,5023,MEDIUM,41495.92,false,2025-06-07 20:06:31
+2cd982ed-3e39-42b2-8087-6ab3a6a1d0ba,742f8929-7a03-4db2-9aa7-09ee2186f3a5,ТО-1,"Morbi ut odio. Cras mi pede, malesuada in, imperdiet et, commodo vulputate, justo.",TIME,12650,MEDIUM,4509.9,false,2026-01-01 20:37:44
+fd38fa93-6290-474d-835f-130c1b316322,02c1f932-d61b-419e-b158-aeb68e2b3158,Замена ГРМ,"Donec odio justo, sollicitudin ut, suscipit a, feugiat et, eros.",MILEAGE,6547,LOW,21552.12,true,2025-06-20 15:23:00
+c352dedc-2cf8-48f8-9b14-a808a12bbe41,836f7e6b-344d-4b2b-8b8d-ac6d4bfb2bb4,Замена колодок,Duis bibendum. Morbi non quam nec dui luctus rutrum.,MILEAGE,8965,LOW,21000.4,true,2026-04-22 04:04:58
+0acfe311-52ab-4bf3-afe2-7870b7627b34,12361f5f-a5a6-4914-a738-4b4fd51d8ff7,Диагностика ходовой,"Sed sagittis. Nam congue, risus semper porta volutpat, quam pede lobortis ligula, sit amet eleifend pede libero quis orci.",TIME,2076,MEDIUM,23220.59,true,2025-09-22 00:01:46
+e7938e2d-4b1a-4b67-b053-b19d9e5ae8da,3c49d98f-691b-4c47-aa6a-019163865c3e,Замена колодок,"Morbi quis tortor id nulla ultrices aliquet. Maecenas leo odio, condimentum id, luctus nec, molestie sed, justo.",TIME,3477,MEDIUM,13718.71,false,2026-05-10 07:27:49
+b2876661-0fdc-415c-bda8-fa651070ca0f,a40cbbfb-a67c-4893-ba55-2147e325309b,ТО-2,Vestibulum rutrum rutrum neque.,TIME,13893,CRITICAL,25095.82,true,2025-08-16 18:38:15
+264a80e2-a45c-4ab6-8e7f-4112a7ccae9c,742f8929-7a03-4db2-9aa7-09ee2186f3a5,ТО-1,Suspendisse accumsan tortor quis turpis.,TIME,11712,HIGH,21793.15,false,2025-10-28 10:33:15
+72ce97e2-8711-438c-8643-fe5af4d4abb4,4290500f-475a-4357-a38d-8dfdd0a7959e,Замена колодок,Nulla facilisi.,MILEAGE,3909,CRITICAL,25047.57,true,2026-04-25 04:07:29
+a5a90075-30f1-40ce-a1fd-a88697a8e1a0,40ac66c0-a16c-4fa3-b5b3-05322cf3f5a8,Замена ГРМ,Etiam pretium iaculis justo. In hac habitasse platea dictumst.,TIME,7515,HIGH,9956.63,false,2025-12-24 12:47:21
+0b154797-5bad-4ee9-b8ca-6c105622ebfe,836f7e6b-344d-4b2b-8b8d-ac6d4bfb2bb4,ТО-2,Nulla justo.,MILEAGE,7358,CRITICAL,39779.76,true,2025-08-04 08:27:56
+70877665-9fee-49f8-a5b6-725d2c985727,a29ede84-2c72-43f6-b4b7-8bf9e763665b,Замена колодок,Etiam justo.,MILEAGE,2932,MEDIUM,14143.44,true,2026-01-05 15:30:00
+db48986a-1a52-4490-b9d3-a56465ea1f9b,a29ede84-2c72-43f6-b4b7-8bf9e763665b,Замена колодок,Aenean auctor gravida sem.,TIME,6631,MEDIUM,31217.94,true,2025-10-15 21:07:30
+1ddb6e1a-e2a4-4f04-9563-7929117e57b4,40ac66c0-a16c-4fa3-b5b3-05322cf3f5a8,Диагностика ходовой,"Morbi quis tortor id nulla ultrices aliquet. Maecenas leo odio, condimentum id, luctus nec, molestie sed, justo.",TIME,10881,HIGH,44461.13,false,2025-05-31 08:42:18
+a0667651-5eee-46b9-8f63-3d538cccac26,efa1eeed-a6b4-4ce1-9b0c-ace337552433,ТО-2,Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Duis faucibus accumsan odio. Curabitur convallis.,TIME,3567,CRITICAL,10620.68,true,2025-05-20 20:54:19
+42631448-fb73-4024-b0bb-24c5d5458eed,f97de0ae-875e-4030-ad09-949c2e5ba3bb,ТО-1,"Nam ultrices, libero non mattis pulvinar, nulla pede ullamcorper augue, a suscipit nulla elit ac nulla. Sed vel enim sit amet nunc viverra dapibus.",MILEAGE,6206,MEDIUM,26934.98,true,2026-03-15 02:37:16

@@ -82,37 +82,3 @@ CREATE TABLE Task_Log (
     action_type action_type_enum NOT NULL,
     changed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-
-
--- Триггер аудита
-CREATE TRIGGER trg_audit_task_changes
-AFTER INSERT OR UPDATE ON Maintenance_Tasks
-FOR EACH ROW EXECUTE FUNCTION audit_task_changes_func();
-
--- Триггер проверки корректности приоритета
-CREATE TRIGGER trg_fix_plan_priority
-BEFORE INSERT OR UPDATE ON Maintenance_Plans
-FOR EACH ROW EXECUTE FUNCTION fix_plan_priority_func();
-
--- Триггер предотвращения удаления незавершенных ТО
-CREATE TRIGGER trg_prevent_open_task_deletion
-BEFORE DELETE ON Maintenance_Tasks
-FOR EACH ROW EXECUTE FUNCTION prevent_open_task_deletion_func();
-
--- Триггеры автоматического обновления last_modified
-CREATE TRIGGER trg_auto_update_last_modified
-BEFORE UPDATE ON Users
-FOR EACH ROW EXECUTE FUNCTION auto_update_last_modified_func();
-
-CREATE TRIGGER trg_auto_update_last_modified
-BEFORE UPDATE ON Vehicles
-FOR EACH ROW EXECUTE FUNCTION auto_update_last_modified_func();
-
-CREATE TRIGGER trg_auto_update_last_modified
-BEFORE UPDATE ON Maintenance_Tasks
-FOR EACH ROW EXECUTE FUNCTION auto_update_last_modified_func();
-
--- Триггер контроля связи с регламентами
-CREATE TRIGGER trg_control_recurring_plan
-BEFORE INSERT ON Maintenance_Tasks
-FOR EACH ROW EXECUTE FUNCTION control_recurring_plan_func();
