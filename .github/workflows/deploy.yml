@@ -1,0 +1,75 @@
+name: Deploy Database & pgAdmin
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  validate_compose:
+    name: Validate Docker Compose
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Compose Config
+        run: |
+          cp .env.example .env
+          docker compose config -q
+
+  deploy:
+    name: Deploy to Remote Server
+    needs: validate_compose
+    if: |
+      (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')) ||
+      github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Execute Deploy via SSH and rsync
+        env:
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_PORT: ${{ secrets.SERVER_PORT }}
+          SERVER_USERNAME: ${{ secrets.SERVER_USERNAME }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+          SERVER_DEPLOY_DIR: ${{ secrets.SERVER_DEPLOY_DIR }}
+        run: |
+          # 1. Настройка SSH подключения
+          mkdir -p ~/.ssh
+          echo "$SERVER_SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$SERVER_PORT" -H "$SERVER_HOST" >> ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+          # 2. Проверка существования целевой директории
+          ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USERNAME@$SERVER_HOST" "
+            if [ ! -d \"$SERVER_DEPLOY_DIR\" ]; then
+              echo 'Ошибка: директория $SERVER_DEPLOY_DIR не найдена на сервере!'
+              exit 1
+            fi
+          "
+
+          # 3. Синхронизация файлов проекта (исключая git, workflow, .env и данные БД)
+          rsync -avz --delete -e "ssh -i ~/.ssh/deploy_key -p $SERVER_PORT" \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='.env' \
+            --exclude='pg_data' \
+            ./ "$SERVER_USERNAME@$SERVER_HOST:$SERVER_DEPLOY_DIR/"
+
+          # 4. Пересборка и запуск контейнеров на сервере
+          ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USERNAME@$SERVER_HOST" "
+            cd \"$SERVER_DEPLOY_DIR\" &&
+            docker compose up -d --build --remove-orphans &&
+            docker system prune -f --filter 'until=24h' &&
+            docker image prune -f
+          "
