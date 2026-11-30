@@ -56,7 +56,7 @@ $$ LANGUAGE plpgsql;
 
 -- ТС с наибольшим кол-вом просроченных задач за указанный период времени
 CREATE OR REPLACE FUNCTION analyze_problematic_vehicles(p_start_date TIMESTAMP, p_end_date TIMESTAMP)
-RETURNS TABLE(vehicle_id UUID, license_plate VARCHAR, overdue_count INT) AS $$
+RETURNS TABLE(vehicle_id UUID, license_plate VARCHAR, overdue_count BIGINT) AS $$
 BEGIN
     RETURN QUERY
     SELECT v.id, v.license_plate, COUNT(t.id) AS overdue_count
